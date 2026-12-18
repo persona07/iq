@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Тесты на IQ и личность</title>
+<meta name="claude:search" content="Также есть тесты на креативность (задача на воображение и ассоциации), эмоциональный интеллект (ситуационные задания) и стойкость с самоконтролем. Адаптивный тест на IQ на русском языке для телефона и компьютера. Использует теорию ответа на задание (IRT): вопросы подбираются под уровень, оценка уточняется после каждого ответа. Пять областей: абстрактные матрицы как в тесте Равена, числовые ряды, мысленное вращение фигур, рабочая память (цифры в обратном порядке), логика и язык. Дополнительно есть опрос личности Big Five (IPIP-50, 50 утверждений) с профилем по пяти чертам, а также два теста на тип личности из четырёх букв (как INTJ или ENFP) по осям Юнга: выбор «А или Б» и шкалы согласия, с описанием 16 типов и сверкой методов. Минималистичный дизайн, светлая и тёмная тема.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--mute:#6e6e73;--line:#d2d2d7;--nav:rgba(245,245,247,.82);--a:#0071e3;--ad:#2997ff;--acc:var(--a);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--mute:#a1a1a6;--line:#38383a;--nav:rgba(0,0,0,.74);--acc:var(--ad)}}
+:root[data-theme="dark"]{--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--mute:#a1a1a6;--line:#38383a;--nav:rgba(0,0,0,.74);--acc:var(--ad)}
+:root[data-tone="violet"]{--a:#7d4be8;--ad:#a58bff}
+:root[data-tone="green"]{--a:#17935b;--ad:#30d98b}
+:root[data-tone="orange"]{--a:#e8590c;--ad:#ff9f43}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%;-webkit-text-size-adjust:100%}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;touch-action:manipulation;transition:background .3s,color .3s}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--nav);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);z-index:10}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--nav);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+.nav .in{max-width:760px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.nav b{font-weight:600;font-size:19px;letter-spacing:-.01em}
+.ctl{display:flex;align-items:center;gap:12px}
+.tones{display:flex;gap:4px}
+.tn{width:30px;height:30px;border:0;padding:0;background:transparent;cursor:pointer;display:grid;place-items:center;border-radius:50%}
+.tn i{width:18px;height:18px;border-radius:50%;display:block;box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px transparent}
+.tn[aria-pressed="true"] i{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--ink)}
+.seg{display:flex;background:var(--line);border-radius:9px;padding:2px}
+.seg button{border:0;background:transparent;color:var(--mute);font:500 13px -apple-system,"Inter","Segoe UI",sans-serif;padding:7px 10px;border-radius:7px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{max-width:680px;margin:0 auto;padding:0 16px 120px}
+h1,h2{margin:0;font-weight:700;letter-spacing:-.035em;line-height:1.06}
+.hero{text-align:center;padding:64px 0 24px}
+.hero h1{font-size:clamp(42px,12vw,84px)}
+.hero p{font-size:clamp(18px,4.4vw,23px);color:var(--mute);max-width:28em;margin:20px auto 0;line-height:1.35;letter-spacing:-.01em}
+.btn{display:inline-block;background:var(--acc);color:#fff;border:0;border-radius:980px;padding:15px 30px;font:500 17px -apple-system,"Inter","Segoe UI",sans-serif;cursor:pointer;transition:opacity .2s,transform .15s;min-height:50px}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.3;cursor:default}
+@media(hover:hover){.btn:hover{opacity:.88}.opt:hover{border-color:var(--line)}}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:40px 0 28px}
+.facts div{background:var(--card);border-radius:20px;padding:20px 8px;text-align:center}
+.facts b{display:block;font-size:clamp(24px,7vw,32px);letter-spacing:-.03em}
+.facts span{font-size:13px;color:var(--mute);line-height:1.2;display:block}
+.note{font-size:13px;color:var(--mute);max-width:44em;margin:18px auto 0;text-align:center;line-height:1.45}
+.hide{display:none!important}
+.top{display:flex;align-items:center;gap:12px;padding:20px 0 12px;font-size:14px;color:var(--mute)}
+.track{flex:1;height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--acc);border-radius:4px;transition:width .5s}
+.card{background:var(--card);border-radius:26px;padding:28px 18px}
+.kind{font-size:14px;color:var(--acc);font-weight:600;margin:0 0 10px}
+.q{font-size:clamp(22px,6vw,32px);font-weight:600;letter-spacing:-.025em;line-height:1.2;margin:0 0 22px}
+.q.seq{font-size:clamp(28px,8.5vw,50px);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.mx{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-width:290px;margin:0 auto 26px}
+.mx>div{aspect-ratio:1;background:var(--bg);border-radius:14px;display:grid;place-items:center}
+.mx>div:last-child{background:transparent;border:2px dashed var(--acc);font-size:28px;font-weight:600;color:var(--acc)}
+.mx svg{width:78%;height:78%}
+.ref{width:min(170px,46vw);margin:0 auto 22px;background:var(--bg);border-radius:20px;padding:10px}
+.ref svg,.opt svg{display:block;width:100%;height:auto}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts.list{grid-template-columns:1fr}
+.opt{display:flex;align-items:center;gap:12px;min-height:62px;padding:10px 14px;background:var(--bg);border:2px solid transparent;border-radius:16px;font:500 18px -apple-system,"Inter","Segoe UI",sans-serif;color:var(--ink);text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+.opt.sel{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--bg))}
+.opt .k{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);font-size:12px;color:var(--mute);display:grid;place-items:center}
+.opt.sel .k{background:var(--acc);border-color:var(--acc);color:#fff}
+.opt .c{flex:1;text-align:center}
+.opts.list .opt .c{text-align:left}
+.opt.fig{padding:8px}.opt.fig .c{padding:0 4px}.opt.fig svg{max-width:84px;margin:0 auto}
+@media(pointer:coarse){.opt .k{display:none}}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--nav);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line)}
+.dock .btn{display:block;width:100%;max-width:648px;margin:0 auto}
+.digit{font-size:clamp(96px,34vw,160px);font-weight:700;text-align:center;height:1.1em;line-height:1.1;font-variant-numeric:tabular-nums;margin:10px 0 0;letter-spacing:-.04em}
+.slots{display:flex;justify-content:center;gap:8px;margin:6px 0 20px;flex-wrap:wrap}
+.slots i{width:40px;height:52px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font:600 24px -apple-system,"Inter",sans-serif;font-style:normal}
+.slots i.f{outline:2px solid var(--acc)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:320px;margin:0 auto}
+.pad button{height:58px;border:0;border-radius:16px;background:var(--bg);color:var(--ink);font:500 24px -apple-system,"Inter",sans-serif;cursor:pointer}
+.pad button:active{background:var(--line)}
+.res{text-align:center;padding:44px 0 0}
+.big{font-size:clamp(110px,34vw,210px);font-weight:700;letter-spacing:-.06em;line-height:.9;margin:8px 0 12px;font-variant-numeric:tabular-nums}
+.res h2{font-size:clamp(26px,7vw,38px)}
+.res p.sub{color:var(--mute);max-width:30em;margin:12px auto 0;font-size:18px;line-height:1.35}
+.curve{width:100%;height:auto;margin:30px 0 8px;overflow:visible}
+.curve text{font:500 12px -apple-system,"Inter","Segoe UI",sans-serif;fill:var(--mute)}
+.bars{background:var(--card);border-radius:24px;padding:20px 18px;margin:24px 0;text-align:left}
+.bars h3{margin:0 0 6px;font-size:15px;font-weight:600}
+.br{display:grid;grid-template-columns:1fr auto;gap:5px 12px;margin:14px 0;font-size:15px}
+.br div{grid-column:1/-1;height:6px;background:var(--bg);border-radius:6px;overflow:hidden}
+.br i{display:block;height:100%;background:var(--acc);border-radius:6px;width:0;transition:width 1s .3s cubic-bezier(.2,.8,.2,1)}
+.br em{font-style:normal;color:var(--mute)}
+.btn.ghost{background:transparent;color:var(--acc)}
+.menu{display:grid;gap:10px;margin:32px 0 6px;text-align:left}
+.mi{display:flex;align-items:center;gap:14px;width:100%;background:var(--card);border:0;border-radius:20px;padding:16px;color:var(--ink);font:inherit;cursor:pointer;text-align:left;transition:transform .15s}
+.mi:active{transform:scale(.99)}
+.mi b{display:block;font-size:19px;letter-spacing:-.02em}
+.mi .d{display:block;font-size:14px;color:var(--mute);line-height:1.3;margin-top:2px}
+.mi .ic{flex:none;width:46px;height:46px;border-radius:14px;background:color-mix(in srgb,var(--acc) 14%,var(--bg));color:var(--acc);display:grid;place-items:center;font-weight:700;font-size:15px}
+.mi .ar{margin-left:auto;color:var(--mute);font-size:24px}
+.sci{max-width:36em;margin:22px auto 0;text-align:left;background:var(--card);border-radius:18px;padding:14px 18px;font-size:14px;color:var(--mute);line-height:1.45}
+.sci summary{cursor:pointer;font-weight:600;color:var(--ink);font-size:15px}
+.sci ul{margin:10px 0 2px;padding-left:18px}.sci li{margin:7px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="nav"><div class="in"><b>IQ</b>
+<div class="ctl">
+<div class="tones" role="group" aria-label="Цветовой тон">
+<button class="tn" data-t="blue" aria-label="Синий" aria-pressed="true"><i style="background:#0071e3"></i></button>
+<button class="tn" data-t="violet" aria-label="Фиолетовый" aria-pressed="false"><i style="background:#7d4be8"></i></button>
+<button class="tn" data-t="green" aria-label="Зелёный" aria-pressed="false"><i style="background:#17935b"></i></button>
+<button class="tn" data-t="orange" aria-label="Оранжевый" aria-pressed="false"><i style="background:#e8590c"></i></button>
+</div>
+<div class="seg" role="group" aria-label="Тема оформления">
+<button data-th="light" aria-pressed="false">Светлая</button>
+<button data-th="dark" aria-pressed="false">Тёмная</button>
+</div></div></div></div>
+<main>
+<section id="intro" class="hero">
+<h1>Тесты на IQ и личность.</h1>
+<p>Выберите тест: полный тест на IQ (с креативностью, эмоциональным интеллектом и стойкостью), Big Five или тип из четырёх букв.</p>
+<div class="menu"><button class="mi" id="start"><span class="ic">IQ</span><span><b>Тест на IQ</b><span class="d">Адаптивный IQ (около 20 вопросов), затем креативность, эмоциональный интеллект, стойкость и самоконтроль · около 25 минут</span></span><span class="ar">›</span></button><button class="mi" id="startp"><span class="ic">B5</span><span><b>Big Five (IPIP-50)</b><span class="d">Пять черт личности, 50 утверждений · около 7 минут</span></span><span class="ar">›</span></button><button class="mi" id="startt"><span class="ic">А/Б</span><span><b>Тип из 4 букв · выбор</b><span class="d">Как INTJ или ENFP. 28 ситуаций, в каждой выбираете А или Б · около 4 минут</span></span><span class="ar">›</span></button><button class="mi" id="starts"><span class="ic">1–5</span><span><b>Тип из 4 букв · шкалы</b><span class="d">Подробнее: 32 утверждения, оцениваете согласие · около 5 минут</span></span><span class="ar">›</span></button></div>
+
+<details class="sci"><summary>Научная основа и ограничения</summary><ul><li>Общий фактор интеллекта (g): Spearman, 1904. Структура способностей: модель Кэттелла–Хорна–Кэрролла (Carroll, 1993).</li><li>Матрицы: принцип теста Равена (1936). Типы правил (постоянство, прогрессия, распределение трёх значений): Carpenter, Just &amp; Shell, 1990.</li><li>Вращение фигур: Shepard &amp; Metzler, 1971. Цифры в обратном порядке: субтест шкал Векслера (рабочая память).</li><li>Логические задачи с «интуитивной ловушкой»: когнитивный рефлекс, Frederick, 2005.</li><li>Адаптивный подбор вопросов и оценка способности: теория ответа на задание (Lord, 1980). Исключение слишком быстрых ответов: Wise &amp; Kong, 2005.</li><li>Личность: IPIP-50, маркеры пяти факторов Big Five (Goldberg, 1992) из открытого банка IPIP; по 10 пунктов на черту, надёжность шкал обычно 0,80–0,90 (Gow и др., 2005).</li><li>Тип из четырёх букв: идея психологических типов Юнга (1921), которую популяризировал опросник MBTI. Здесь два собственных теста по тем же четырём осям (выбор «А или Б» и шкалы согласия) со сверкой результатов, это не официальный MBTI. Оси частично совпадают с чертами Big Five (McCrae &amp; Costa, 1989), а у деления на 16 типов слабая доказательная база: при повторном прохождении тип у многих людей меняется (обзор: Pittenger, 1993).</li><li>Креативность: ассоциативный тест Медника (RAT, 1962; здесь русские задания), задача на нестандартное применение предмета (Guilford, 1967). Эмоциональный интеллект: ситуационные задания по модели способностей Mayer и Salovey (1997), баллы за ответы назначены экспертно. Стойкость: идея шкалы Brief Resilience Scale (Smith и др., 2008). Самоконтроль: идея шкалы Tangney и др. (2004). Все пункты написаны для этой страницы и не проходили валидизацию.</li><li><b>Ограничения.</b> Сложность заданий назначена экспертно и не откалибрована на русскоязычной выборке. Перевод пунктов IPIP сделан для этой страницы и не проходил валидизацию. Поэтому результат — ориентир для интереса, а не клинический IQ и не психологическая диагностика.</li></ul></details>
+</section>
+<section id="quiz" class="hide">
+<div class="top"><span id="cnt"></span><div class="track"><div class="fill" id="fill"></div></div><span id="tl">точность</span></div>
+<div class="card" id="card"></div>
+</section>
+<section id="out" class="hide res"></section>
+</main>
+<div class="dock hide" id="dock"><button class="btn" id="next" disabled>Ответить</button></div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},root=document.documentElement;
+function R(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function sh(a){a=a.slice();for(var j=a.length-1;j>0;j--){var k=R(0,j),t=a[j];a[j]=a[k];a[k]=t}return a}
+function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function setTheme(t){root.dataset.theme=t;save('iq-theme',t);document.querySelectorAll('[data-th]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.th===t)})}
+function setTone(t){root.dataset.tone=t;save('iq-tone',t);document.querySelectorAll('.tn').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===t)})}
+setTheme(load('iq-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+setTone(load('iq-tone')||'blue');
+document.querySelectorAll('[data-th]').forEach(function(b){b.onclick=function(){setTheme(b.dataset.th)}});
+document.querySelectorAll('.tn').forEach(function(b){b.onclick=function(){setTone(b.dataset.t)}});
+
+/* ---------- IRT ---------- */
+var G=[],LP=[],i;for(i=0;i<=80;i++){G.push(-4+i*.1);LP.push(-G[i]*G[i]/2)}
+function P(t,it){return it.c+(1-it.c)/(1+Math.exp(-it.a*(t-it.b)))}
+function info(t,it){var p=P(t,it),s=(p-it.c)/(1-it.c);return it.a*it.a*(1-p)/p*s*s}
+function est(ll){var m=-1e9,k,w=[],sw=0,sm=0,s2=0;
+  for(k=0;k<G.length;k++)m=Math.max(m,ll[k]+LP[k]);
+  for(k=0;k<G.length;k++){w[k]=Math.exp(ll[k]+LP[k]-m);sw+=w[k];sm+=w[k]*G[k];s2+=w[k]*G[k]*G[k]}
+  var mu=sm/sw;return{t:mu,se:Math.sqrt(Math.max(.0001,s2/sw-mu*mu))}}
+function zero(){return G.map(function(){return 0})}
+
+/* ---------- Фигуры ---------- */
+function g(s,n,f){
+  var Pp={1:[[50,50]],2:[[30,50],[70,50]],3:[[50,28],[27,70],[73,70]]}[n],h='',r=n===1?26:(n===2?17:14);
+  Pp.forEach(function(c){var x=c[0],y=c[1],a='fill="currentColor" fill-opacity="'+(f===2?1:f===1?.3:0)+'" stroke="currentColor" stroke-width="4" stroke-linejoin="round"';
+    if(s==='c')h+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" '+a+'/>';
+    if(s==='s')h+='<rect x="'+(x-r)+'" y="'+(y-r)+'" width="'+2*r+'" height="'+2*r+'" rx="3" '+a+'/>';
+    if(s==='t')h+='<polygon points="'+x+','+(y-r*1.1)+' '+(x+r*1.15)+','+(y+r)+' '+(x-r*1.15)+','+(y+r)+'" '+a+'/>'});
+  return '<svg viewBox="0 0 100 100" aria-hidden="true">'+h+'</svg>';
+}
+function norm(c){var mx=Math.min.apply(0,c.map(function(p){return p[0]})),my=Math.min.apply(0,c.map(function(p){return p[1]}));
+  return c.map(function(p){return[p[0]-mx,p[1]-my]}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1]})}
+function key(c){return norm(c).join(';')}
+function rot(c,k){for(var j=0;j<k;j++)c=c.map(function(p){return[-p[1],p[0]]});return norm(c)}
+function mir(c){return norm(c.map(function(p){return[-p[0],p[1]]}))}
+function poly(n){var c=[[0,0]],d=[[1,0],[-1,0],[0,1],[0,-1]];
+  while(c.length<n){var b=c[R(0,c.length-1)],e=d[R(0,3)],q=[b[0]+e[0],b[1]+e[1]];
+    if(!c.some(function(p){return p[0]===q[0]&&p[1]===q[1]}))c.push(q)}return norm(c)}
+function chiral(c){var a=[0,1,2,3].map(function(k){return key(rot(c,k))}),m=mir(c);
+  return[0,1,2,3].every(function(k){return a.indexOf(key(rot(m,k)))<0})}
+function pg(c){c=norm(c);var w=Math.max.apply(0,c.map(function(p){return p[0]}))+1,h=Math.max.apply(0,c.map(function(p){return p[1]}))+1,
+  s=Math.min(24,86/Math.max(w,h)),ox=(100-w*s)/2,oy=(100-h*s)/2;
+  return '<svg viewBox="0 0 100 100" aria-hidden="true">'+c.map(function(p){return '<rect x="'+(ox+p[0]*s+.8)+'" y="'+(oy+p[1]*s+.8)+'" width="'+(s-1.6)+'" height="'+(s-1.6)+'" rx="'+(s*.18)+'" fill="currentColor"/>'}).join('')+'</svg>'}
+
+/* ---------- Генераторы заданий ---------- */
+function uniq(ans,cands){var out=[ans],k=1;sh(cands).forEach(function(c){if(out.length<4&&c>0&&out.indexOf(c)<0)out.push(c)});
+  while(out.length<4){if(out.indexOf(ans+k)<0)out.push(ans+k);k++}return out}
+function genSeq(lv){var t=[],a,d,i,v,b;
+  if(lv===1){a=R(1,9);d=R(2,7);for(i=0;i<5;i++)t.push(a+d*i);v=a+d*5}
+  else if(lv===2){if(Math.random()<.5){a=R(1,3);d=R(2,3);for(i=0;i<5;i++)t.push(a*Math.pow(d,i));v=a*Math.pow(d,5)}else{a=R(0,4);for(i=1;i<=5;i++)t.push(i*i+a);v=36+a}}
+  else if(lv===3){if(Math.random()<.5){a=R(1,5);d=R(1,3);v=a;for(i=0;i<6;i++){t.push(v);v+=d+i}}else{a=R(1,3);v=a;for(i=0;i<5;i++){t.push(v);v=v*2+1}}}
+  else if(lv===4){if(Math.random()<.5){b=R(2,4);a=R(1,3);t=[a,b];for(i=2;i<6;i++)t.push(t[i-1]+t[i-2]);v=t[5]+t[4]}else{a=R(1,5);v=a;for(i=1;i<=5;i++){t.push(v);v+=i*i}}}
+  else{if(Math.random()<.5){a=R(0,3);for(i=1;i<=5;i++)t.push(i*i*i+a);v=216+a}else{for(i=1;i<=5;i++)t.push(Math.pow(2,i)+i);v=70}}
+  var l=t[t.length-1],p=t[t.length-2];
+  return{q:t.join(', ')+', …',seq:1,o:sh(uniq(v,[v+1,v-1,v+2,v-2,v+10,v-10,l+(l-p),l*2,v+R(3,6)])).map(function(x){return{h:String(x),ok:x===v}})};
+}
+var MR=[['k','p','k'],['k','k','d'],['k','p','d'],['d','p','k'],['d','d','p']];
+function genMx(t){
+  var sp=sh(['c','s','t']),F=sh([0,1,2]),ru=MR[t];
+  function val(rl,r,c,s){return rl==='k'?0:rl==='p'?c:(c+r*s)%3}
+  function cell(r,c){return[sp[val(ru[0],r,c,1)],val(ru[1],r,c,t===4?2:1)+1,F[val(ru[2],r,c,1)]]}
+  var cs=[],r,c;for(r=0;r<3;r++)for(c=0;c<3;c++)if(r*3+c<8)cs.push(cell(r,c));
+  var ans=cell(2,2),ds=[];
+  ['c','s','t'].forEach(function(s){if(s!==ans[0])ds.push([s,ans[1],ans[2]])});
+  [1,2,3].forEach(function(n){if(n!==ans[1])ds.push([ans[0],n,ans[2]])});
+  [0,1,2].forEach(function(f){if(f!==ans[2])ds.push([ans[0],ans[1],f])});
+  var o=[ans].concat(sh(ds).slice(0,3));
+  return{q:'Какая фигура должна быть на месте вопроса?',mx:cs.map(function(x){return '<div>'+g(x[0],x[1],x[2])+'</div>'}).join('')+'<div>?</div>',fig:1,
+    o:sh(o).map(function(x){return{h:g(x[0],x[1],x[2]),ok:x.join()===ans.join()}})};
+}
+function genRo(n){var s,k=0;do{s=poly(n);k++}while(!chiral(s)&&k<300);
+  var rr=[1,2,3].filter(function(j){return key(rot(s,j))!==key(s)}),ok=rot(s,rr.length?rr[R(0,rr.length-1)]:R(1,3)),seen=[0,1,2,3].map(function(j){return key(rot(s,j))}),opts=[ok],keys=[key(ok)],m=mir(s),j;
+  sh([0,1,2,3]).forEach(function(r){var x=rot(m,r);if(opts.length<4&&keys.indexOf(key(x))<0){opts.push(x);keys.push(key(x))}});
+  k=0;while(opts.length<4&&k<200){var z=poly(n),kz=key(z);k++;if(keys.indexOf(kz)<0&&seen.indexOf(kz)<0){opts.push(z);keys.push(kz)}}
+  return{q:'Какая из фигур — это образец, только повёрнутый? Зеркальные отражения не подходят.',ref:pg(s),fig:1,
+    o:sh(opts).map(function(x){return{h:pg(x),ok:key(x)===key(ok)}})};}
+var VB=[
+[-2,'Что лишнее?','Морковь','Яблоко|Груша|Морковь|Слива'],
+[-1.8,'Книга относится к «читать» так же, как нож к…','резать','острый|резать|кухня|хлеб'],
+[-1.4,'Какое число лишнее: 2, 4, 7, 8, 10?','7','2|4|7|10'],
+[-1.1,'«Холодно» относится к «жарко» так же, как «тихо» к…','громко','громко|мокро|темно|быстро'],
+[-.8,'Что лишнее?','Флейта','Скрипка|Флейта|Виолончель|Альт'],
+[-.5,'Анна выше Бориса, Борис выше Веры, Дмитрий ниже Веры. Кто самый низкий?','Дмитрий','Анна|Борис|Вера|Дмитрий'],
+[-.2,'Все блупы — флипы. Все флипы — зорги. Что следует?','Все блупы — зорги','Все зорги — блупы|Все блупы — зорги|Некоторые зорги не флипы|Ни один флип не блуп'],
+[.1,'Пятеро стоят в очереди. Ира впереди Олега, но позади Кати. Паша стоит сразу за Олегом, Лена первая. Кто стоит третьим?','Ира','Катя|Ира|Олег|Паша'],
+[.3,'Продолжите ряд: А, В, Д, Ж, …','И','З|И|К|Л'],
+[.5,'Пять станков делают пять деталей за пять минут. За сколько минут сто станков сделают сто деталей?','5','5|20|50|100'],
+[.7,'У каждого из трёх братьев есть сестра. Сколько всего детей в семье?','4','3|4|6|7'],
+[.9,'Отец старше сына в 4 раза. Через 20 лет он будет старше ровно вдвое. Сколько лет сыну сейчас?','10','5|10|15|20'],
+[1.1,'Некоторые А — это Б, а все Б — это В. Что верно наверняка?','Некоторые А — В','Все А — В|Некоторые А — В|Ни одно А не В|Все В — А'],
+[1.3,'Кувшинки удваивают площадь каждый день и за 48 дней покрывают всё озеро. За сколько дней покрыта половина?','47','24|46|47|36'],
+[1.5,'Бита и мяч вместе стоят 110 рублей, бита дороже мяча на 100 рублей. Сколько стоит мяч?','5 рублей','10 рублей|5 рублей|1 рубль|105 рублей'],
+[1.7,'Три ящика с этикетками «Яблоки», «Груши», «Смесь», и все этикетки неверные. Из какого ящика достаточно достать один плод, чтобы узнать содержимое всех?','Из «Смесь»','Из «Яблоки»|Из «Груши»|Из «Смесь»|Это невозможно'],
+[1.9,'Артём говорит: «Хотя бы один из нас двоих — лжец» (он и Борис). Рыцари всегда правдивы, лжецы всегда лгут. Кто они?','Артём — рыцарь, Борис — лжец','Оба рыцари|Артём — рыцарь, Борис — лжец|Артём — лжец, Борис — рыцарь|Оба лжецы'],
+[2.1,'Сколько раз за сутки совпадают часовая и минутная стрелки?','22','12|22|23|24']
+];
+
+/* ---------- Банк заданий ---------- */
+var DN={gf:'Абстрактные матрицы',gq:'Числовые закономерности',gv:'Пространственное мышление',wm:'Рабочая память',lg:'Логика и язык'};
+var DOMS=['gf','gq','gv','wm','lg'],bank;
+function build(){bank=[];var t,r,j=[.15,-.15];
+  for(t=0;t<5;t++)for(r=0;r<2;r++){
+    bank.push({d:'gf',k:'mx',t:t,a:1.2,c:.25,b:[-2,-1.2,-.2,.7,1.6][t]+j[r]});
+    bank.push({d:'gq',k:'sq',t:t,a:1.1,c:.25,b:[-1.8,-.9,0,.9,1.8][t]+j[r]});
+    bank.push({d:'gv',k:'ro',n:4+t,a:1.2,c:.25,b:[-1.6,-.7,.2,1,1.8][t]+j[r]});
+  }
+  [3,4,5,6,7,8].forEach(function(n,i){bank.push({d:'wm',k:'sp',len:n,a:1.3,c:.02,b:[-2,-1.3,-.6,.1,.8,1.5][i]})});
+  VB.forEach(function(v){bank.push({d:'lg',k:'lg',v:v,a:1.1,c:.25,b:v[0]})});
+}
+function make(it){var q;
+  if(it.k==='mx')q=genMx(it.t);else if(it.k==='sq')q=genSeq(it.t+1);else if(it.k==='ro')q=genRo(it.n);
+  else if(it.k==='sp'){var dg=[];for(var i=0;i<it.len;i++){var x;do{x=R(0,9)}while(i&&x===dg[i-1]);dg.push(x)}q={span:dg}}
+  else{var op=it.v[3].split('|');q={q:it.v[1],list:1,o:sh(op).map(function(o){return{h:o,ok:o===it.v[2]}})}}
+  q.k=DN[it.d];if(q.o&&!q.fig&&q.o.every(function(o){return o.h.length<9}))q.list=0;
+  return q}
+
+/* ---------- Ход теста ---------- */
+var MIN=14,MAX=24,SE_T=.42,hist,LLg,LLd,cur,item,sel,ent,t0,lastD,timers=[],mode='cog',PA=[],PO=[],PI=0,hasCog=false;
+function cnt(d){return hist.filter(function(h){return h.d===d}).length}
+function nextItem(){
+  var th=est(LLg).t,av=bank.filter(function(x){return!x.used});if(!av.length)return null;
+  var mn=Math.min.apply(0,DOMS.map(cnt)),c=av.filter(function(x){return cnt(x.d)<=mn&&x.d!==lastD});
+  if(!c.length)c=av.filter(function(x){return cnt(x.d)<=mn+1});if(!c.length)c=av;
+  var best=null,bv=-1;c.forEach(function(x){var v=info(th,x)*(.85+Math.random()*.3);if(v>bv){bv=v;best=x}});
+  return best}
+function clr(){timers.forEach(clearTimeout);timers=[]}
+function prog(){var e=est(LLg),n=hist.length;$('cnt').textContent='Вопрос '+(n+1);
+  $('fill').style.width=Math.round(Math.max(.03,Math.min(1,Math.min(n/MIN,(1-e.se)/(1-SE_T))))*100)+'%'}
+function show(){
+  clr();item=nextItem();if(!item){finish();return}
+  item.used=1;lastD=item.d;cur=make(item);sel=-1;ent=[];prog();window.scrollTo({top:0});
+  var nx=$('next');nx.disabled=true;nx.textContent='Ответить';
+  if(cur.span){
+    $('card').innerHTML='<p class="kind">'+cur.k+'</p><h2 class="q">Запомните цифры</h2><p style="color:var(--mute);margin:0 0 24px">Цифры появятся по одной. Затем введите их в обратном порядке: последнюю первой. Всего их '+cur.span.length+'.</p><button class="btn" id="go" style="width:100%">Показать цифры</button>';
+    $('go').onclick=playSpan;return}
+  var h='<p class="kind">'+cur.k+'</p><h2 class="q'+(cur.seq?' seq':'')+'">'+cur.q+'</h2>';
+  if(cur.mx)h+='<div class="mx">'+cur.mx+'</div>';
+  if(cur.ref)h+='<div class="ref">'+cur.ref+'</div>';
+  h+='<div class="opts'+(cur.list?' list':'')+'" role="radiogroup" aria-label="Варианты ответа">'+cur.o.map(function(o,n){return '<button class="opt'+(cur.fig?' fig':'')+'" role="radio" aria-checked="false" data-n="'+n+'"><span class="k">'+(n+1)+'</span><span class="c">'+o.h+'</span></button>'}).join('')+'</div>';
+  $('card').innerHTML=h;
+  $('card').querySelectorAll('.opt').forEach(function(b){b.onclick=function(){pickOpt(+b.dataset.n)}});
+  t0=performance.now();
+}
+function pickOpt(n){if(cur.span||!cur.o[n])return;sel=n;
+  $('card').querySelectorAll('.opt').forEach(function(b,i){b.classList.toggle('sel',i===n);b.setAttribute('aria-checked',i===n)});$('next').disabled=false}
+function playSpan(){
+  var dg=cur.span,k=0;$('card').innerHTML='<p class="kind">'+cur.k+'</p><div class="digit" id="dg"></div>';
+  function step(){if(k>=dg.length){timers.push(setTimeout(input,500));return}
+    $('dg').textContent=dg[k];timers.push(setTimeout(function(){$('dg').textContent='';k++;timers.push(setTimeout(step,250))},800))}
+  timers.push(setTimeout(step,500));
+}
+function slots(){var n=cur.span.length,h='';for(var j=0;j<n;j++)h+='<i class="'+(j===ent.length?'f':'')+'">'+(ent[j]!==undefined?ent[j]:'')+'</i>';
+  $('slots').innerHTML=h;$('next').disabled=ent.length!==n}
+function input(){
+  var pad='';[1,2,3,4,5,6,7,8,9].forEach(function(n){pad+='<button data-d="'+n+'">'+n+'</button>'});pad+='<button data-d="x" aria-label="Стереть">⌫</button><button data-d="0">0</button><span></span>';
+  $('card').innerHTML='<p class="kind">'+cur.k+'</p><h2 class="q" style="margin-bottom:12px">Введите в обратном порядке</h2><div class="slots" id="slots"></div><div class="pad">'+pad+'</div>';
+  $('card').querySelectorAll('.pad button').forEach(function(b){b.onclick=function(){dig(b.dataset.d)}});slots();t0=performance.now();
+}
+function dig(d){if(!cur.span||!$('slots'))return;if(d==='x')ent.pop();else if(ent.length<cur.span.length)ent.push(+d);slots()}
+function submit(){
+  if(mode==='pers'){persSubmit();return}
+  if(mode==='scale'){scaleSubmit();return}
+  if(mode==='force')return;
+  if(mode==='x'){xSubmit();return}
+  var ok,rt=performance.now()-t0;
+  if(cur.span){if(ent.length!==cur.span.length)return;ok=ent.join('')===cur.span.slice().reverse().join('')}
+  else{if(sel<0)return;ok=cur.o[sel].ok}
+  var valid=item.d==='wm'||rt>2000;
+  if(valid){for(var k=0;k<G.length;k++){var p=P(G[k],item),l=Math.log(ok?p:1-p);LLg[k]+=l;LLd[item.d][k]+=l}}
+  hist.push({d:item.d,ok:ok,valid:valid,rt:rt});
+  var e=est(LLg),n=hist.length;
+  if(n>=MAX||(n>=MIN&&e.se<=SE_T))finish();else show();
+}
+$('next').onclick=submit;
+document.addEventListener('keydown',function(e){
+  if($('quiz').classList.contains('hide'))return;
+  if(cur&&cur.span){if(e.key>='0'&&e.key<='9')dig(e.key);if(e.key==='Backspace')dig('x')}
+  else if(e.key>='1'&&e.key<=(mode==='cog'?'4':mode==='force'?'2':'5'))(mode==='force'?forcePick:pickOpt)(+e.key-1);
+  if(e.key==='Enter'&&!$('next').disabled&&document.activeElement.className.indexOf('opt')<0&&document.activeElement.tagName!=='TEXTAREA')submit();
+});
+function start(){
+  mode='cog';hasCog=false;XQ=['cr','ei','rs'];XC=false;$('tl').textContent='точность';
+  build();hist=[];lastD=null;LLg=zero();LLd={};DOMS.forEach(function(d){LLd[d]=zero()});
+  $('intro').classList.add('hide');$('out').classList.add('hide');$('quiz').classList.remove('hide');$('dock').classList.remove('hide');show()}
+$('start').onclick=start;$('startp').onclick=startPers;$('startt').onclick=startType;$('starts').onclick=startScale;
+
+/* ---------- Личность: Mini-IPIP (Donnellan и др., 2006) ---------- */
+var PIT=[['E',0,'Я — душа компании'],['E',1,'Я мало говорю'],['E',0,'Мне комфортно среди людей'],['E',1,'Я предпочитаю держаться в тени'],['E',0,'Я первым завожу разговор'],['E',1,'Мне обычно нечего сказать'],['E',0,'Я легко общаюсь с разными людьми на вечеринках'],['E',1,'Я не люблю привлекать к себе внимание'],['E',0,'Я не против оказаться в центре внимания'],['E',1,'Рядом с незнакомыми людьми я молчу'],['A',1,'Мне мало дела до других'],['A',0,'Меня интересуют люди'],['A',1,'Я бываю груб с людьми'],['A',0,'Я сочувствую чувствам других людей'],['A',1,'Мне неинтересны чужие проблемы'],['A',0,'У меня мягкое сердце'],['A',1,'Мне, по сути, нет дела до других'],['A',0,'Я нахожу время для других'],['A',0,'Я чувствую эмоции других людей'],['A',0,'Я умею помочь человеку почувствовать себя спокойно'],['C',0,'Я всегда хорошо подготовлен'],['C',1,'Я разбрасываю свои вещи'],['C',0,'Я внимателен к деталям'],['C',1,'У меня всё быстро превращается в беспорядок'],['C',0,'Я сразу делаю домашние дела'],['C',1,'Я часто забываю класть вещи на место'],['C',0,'Я люблю порядок'],['C',1,'Я уклоняюсь от своих обязанностей'],['C',0,'Я следую расписанию'],['C',0,'Я требователен к качеству своей работы'],['N',0,'Я быстро начинаю нервничать из-за стресса'],['N',1,'Я большую часть времени расслаблен'],['N',0,'Я много беспокоюсь по разным поводам'],['N',1,'Мне редко бывает грустно'],['N',0,'Меня легко вывести из равновесия'],['N',0,'Меня легко расстроить'],['N',0,'У меня часто меняется настроение'],['N',0,'У меня бывают резкие перепады настроения'],['N',0,'Я легко раздражаюсь'],['N',0,'Мне часто бывает грустно'],['O',0,'У меня богатый словарный запас'],['O',1,'Мне трудно понимать абстрактные идеи'],['O',0,'У меня яркое воображение'],['O',1,'Мне неинтересны абстрактные идеи'],['O',0,'У меня бывают отличные идеи'],['O',1,'У меня плохое воображение'],['O',0,'Я быстро схватываю новое'],['O',0,'Я использую сложные слова'],['O',0,'Я люблю размышлять над разными вещами'],['O',0,'Я полон идей']];
+var LIK=['Совсем не про меня','Скорее не про меня','Что-то среднее','Скорее про меня','Точно про меня'];
+var FI={E:['Экстраверсия','Вы чаще предпочитаете тишину и небольшой круг общения.','Вы гибко переключаетесь между общением и временем наедине.','Вы заряжаетесь от общения и легко знакомитесь.'],
+A:['Доброжелательность','Вы чаще держитесь прямо и независимо, эмпатия выражена слабее.','Эмпатия выражена умеренно: вы сочетаете заботу и прямоту.','Вы чутко реагируете на чувства других и склонны к сотрудничеству.'],
+C:['Добросовестность','Вам ближе гибкость и спонтанность, чем строгий порядок.','Вы умеренно организованы и подстраиваете порядок под задачу.','Вы любите порядок и доводите дела до конца.'],
+N:['Эмоциональная нестабильность','Вы обычно ровны и спокойны, в том числе в стрессе.','Настроение колеблется умеренно, как у большинства людей.','Вы острее переживаете эмоции, и настроение меняется чаще.'],
+O:['Интеллект и воображение','Вам ближе конкретные, практичные идеи, чем абстракции.','Вам комфортно и с практичными, и с абстрактными идеями.','У вас яркое воображение, и вас привлекают абстрактные идеи.']};
+function startPers(){
+  mode='pers';PO=sh(PIT.map(function(x,i){return i}));PI=0;PA=[];$('tl').textContent='';
+  $('intro').classList.add('hide');$('out').classList.add('hide');$('quiz').classList.remove('hide');$('dock').classList.remove('hide');persShow()}
+function persShow(){
+  var it=PIT[PO[PI]];cur={o:LIK.map(function(h){return{h:h}})};sel=-1;
+  $('cnt').textContent='Личность · '+(PI+1)+' из '+PIT.length;$('fill').style.width=Math.round(PI/PIT.length*100)+'%';
+  $('next').disabled=true;$('next').textContent=PI===PIT.length-1?'Показать профиль':'Дальше';
+  $('card').innerHTML='<p class="kind">Опрос личности · Big Five</p><h2 class="q">'+it[2]+'</h2><p style="color:var(--mute);margin:-8px 0 18px">Насколько это про вас в целом?</p><div class="opts list" role="radiogroup" aria-label="Варианты ответа">'+LIK.map(function(h,n){return '<button class="opt" role="radio" aria-checked="false" data-n="'+n+'"><span class="k">'+(n+1)+'</span><span class="c">'+h+'</span></button>'}).join('')+'</div>';
+  $('card').querySelectorAll('.opt').forEach(function(b){b.onclick=function(){pickOpt(+b.dataset.n)}});window.scrollTo({top:0})}
+function persSubmit(){if(sel<0)return;PA[PO[PI]]=sel+1;PI++;if(PI>=PIT.length)persFinish();else persShow()}
+function persFinish(){
+  $('quiz').classList.add('hide');$('dock').classList.add('hide');mode='cog';
+  var S={E:[],A:[],C:[],N:[],O:[]};PIT.forEach(function(it,i){S[it[0]].push(it[1]?6-PA[i]:PA[i])});
+  var h='<div class="bars" id="pers"><h3>Личность · Big Five</h3><p class="note" style="text-align:left;margin:0">Шкала от 1 до 5. Уровни указаны относительно середины шкалы, а не норм населения. Это не диагноз и не оценка психического здоровья.</p>';
+  ['E','A','C','N','O'].forEach(function(f){var m=S[f].reduce(function(a,b){return a+b},0)/S[f].length,lv=m<2.5?0:m<=3.5?1:2;
+    h+='<div class="br"><span>'+FI[f][0]+'</span><em>'+m.toFixed(1).replace('.',',')+' · '+['ниже середины','около середины','выше середины'][lv]+'</em><div><i data-w="'+Math.round((m-1)/4*100)+'"></i></div><p style="grid-column:1/-1;margin:0;font-size:14px;color:var(--mute)">'+FI[f][1+lv]+'</p></div>'});
+  h+='</div>';var o=$('out');
+  if(hasCog){var c=$('cta2');if(c)c.remove();$('again').insertAdjacentHTML('beforebegin',h)}
+  else{hasCog=false;o.innerHTML='<p class="kind">Ваш результат</p><h2 style="margin:6px 0 18px">Портрет личности</h2>'+h+'<button class="btn" id="again">Пройти когнитивный тест</button><p class="note">Это опросник IPIP-50 (Goldberg, 1992) в вашем переводе, без норм по населению. Он даёт общую картину, но не заменяет консультацию психолога.</p>';$('again').onclick=start}
+  o.classList.remove('hide');window.scrollTo({top:0});addHome(o);
+  requestAnimationFrame(function(){requestAnimationFrame(function(){o.querySelectorAll('#pers .br i').forEach(function(b){b.style.width=b.dataset.w+'%'})})})}
+
+/* ---------- Тип личности: два метода (по осям Юнга) ---------- */
+var TAX=[['E','I','Экстраверсия','Интроверсия'],['S','N','Сенсорика','Интуиция'],['T','F','Логика','Этика (чувства)'],['J','P','Структура','Гибкость']];
+var TN={INTJ:'Стратег',INTP:'Логик',ENTJ:'Командир',ENTP:'Полемист',INFJ:'Советник',INFP:'Мечтатель',ENFJ:'Наставник',ENFP:'Вдохновитель',ISTJ:'Хранитель порядка',ISFJ:'Защитник',ESTJ:'Организатор',ESFJ:'Опекун',ISTP:'Мастер',ISFP:'Художник',ESTP:'Предприниматель',ESFP:'Артист'};
+var TP={
+INTJ:['Видит систему целиком и строит долгие планы.','независимость, стратегическое мышление, настойчивость','может казаться холодным и нетерпимым к неэффективности'],
+INTP:['Разбирает идеи на части, чтобы понять, как всё устроено.','любознательность, аналитика, оригинальные решения','откладывает реализацию и забывает о бытовом'],
+ENTJ:['Ведёт людей к цели и любит выстраивать процессы.','решительность, лидерство, энергия','напористость и нетерпение к чужому темпу'],
+ENTP:['Любит спорить, придумывать и проверять идеи на прочность.','находчивость, быстрый ум, обаяние','теряет интерес после старта, спорит ради спора'],
+INFJ:['Тихо чувствует людей и стремится к смыслу и пользе.','проницательность, эмпатия, целеустремлённость','перегорает и берёт на себя слишком много'],
+INFP:['Живёт по внутренним ценностям и ищет подлинность.','творческий взгляд, верность принципам, бережность','уходит в себя, откладывает дела, тяжело переносит критику'],
+ENFJ:['Вдохновляет людей и помогает им расти.','харизма, чуткость, организаторский талант','забывает о своих потребностях и может давить заботой'],
+ENFP:['Заряжает энтузиазмом и видит потенциал в людях и идеях.','энергия, воображение, умение сближать людей','рассеянность и трудности с рутиной и доведением до конца'],
+ISTJ:['Надёжен, основателен и держит слово.','ответственность, точность, выдержка','держится за привычные способы и неохотно принимает перемены'],
+ISFJ:['Тихо заботится о близких и берёт на себя ответственность.','внимательность, лояльность, терпение','трудно просить о помощи и говорить «нет»'],
+ESTJ:['Наводит порядок и добивается результата по правилам.','решительность, организованность, прямота','излишняя строгость и негибкость'],
+ESFJ:['Создаёт тёплую атмосферу и поддерживает окружающих.','отзывчивость, общительность, надёжность','зависит от одобрения и болезненно воспринимает критику'],
+ISTP:['Спокойно разбирается в устройстве вещей и действует по ситуации.','хладнокровие, практичность, находчивость','закрытость, склонность к риску и отстранённость'],
+ISFP:['Чувствует красоту момента и живёт в своём ритме.','чуткость, гибкость, творческое начало','избегает конфликтов и долгосрочного планирования'],
+ESTP:['Действует быстро, любит риск и живые результаты.','смелость, наблюдательность, умение договариваться','нетерпение и недооценка долгосрочных последствий'],
+ESFP:['Приносит радость и живёт здесь и сейчас.','оптимизм, общительность, непосредственность','избегает скучных обязанностей и планирования']};
+/* Метод 1: выбор «А или Б». [ось, ситуация, вариант для 1-го полюса, вариант для 2-го полюса] */
+var FC=[
+[0,'Свободный вечер пятницы. Что вам ближе?','Собраться с друзьями или пойти туда, где людно','Побыть дома: фильм, книга или любимое занятие'],
+[0,'Нужно разобраться в сложной идее.','Проговорю её вслух с кем-нибудь: в разговоре мысль проясняется','Сначала обдумаю сам, а потом расскажу готовую мысль'],
+[0,'Вы на конференции или в новой компании.','Знакомлюсь со многими и легко перехожу от разговора к разговору','Нахожу одного-двух собеседников и говорю глубоко'],
+[0,'После долгого дня среди людей…','Хочется продолжать: энергии ещё полно','Нужна тишина, чтобы восстановить силы'],
+[0,'Как вас, скорее всего, опишут друзья?','Открытый, разговорчивый, заметный','Сдержанный, вдумчивый, с узким кругом близких'],
+[1,'Вы осваиваете что-то новое.','Проще разобрать конкретные примеры и попробовать на практике','Проще сначала понять общую идею и принцип'],
+[1,'Вы рассказываете о поездке.','Описываю, что видел и делал, с подробностями','Делюсь впечатлениями, смыслами и ассоциациями'],
+[1,'Чему вы доверяете больше?','Проверенному опыту и фактам','Интуиции и ощущению, куда всё движется'],
+[1,'Что увлекает в работе сильнее?','Довести до ума то, что есть, и сделать надёжно','Придумать новый подход, которого ещё не было'],
+[1,'Вы читаете инструкцию.','Иду по шагам, как написано','Улавливаю суть и действую по-своему'],
+[2,'Друг просит совета в трудном решении.','Разберу плюсы и минусы, даже если вывод будет неприятным','Сначала поддержу и учту, что он чувствует'],
+[2,'В споре для вас важнее…','Оказаться правым и точным','Сохранить хорошие отношения'],
+[2,'Вы оцениваете чужую работу.','Прямо укажу на ошибки: так полезнее','Начну с сильных сторон и смягчу критику'],
+[2,'Какое качество руководителя ценнее?','Справедливость и последовательность','Чуткость и забота о команде'],
+[2,'Два коллеги в конфликте.','Опираюсь на правила и факты','Ищу решение, которое никого не обидит'],
+[3,'Вы планируете отпуск.','Заранее выстраиваю маршрут и бронирую всё','Еду и решаю на месте, по настроению'],
+[3,'Рабочий проект.','Разбиваю на этапы и сдаю заранее','Разгоняюсь ближе к сроку и работаю рывками'],
+[3,'Ваше рабочее место обычно…','В порядке, каждая вещь на месте','В творческом беспорядке, но я знаю, где что'],
+[3,'Планы внезапно изменились.','Раздражает: я готовился к другому','Радует: стало интереснее'],
+[3,'Решение лучше принимать…','Быстро, чтобы закрыть вопрос','Позже, собрав побольше вариантов'],
+[0,'Перерыв на работе.','Пойду поболтать с коллегами','Уйду на пару минут побыть один'],
+[0,'Неожиданно звонит знакомый.','Рад поболтать, даже без повода','Предпочёл бы написать позже, когда будет настроение'],
+[1,'Вы выбираете книгу.','Практическую или основанную на реальных событиях','Фантастику, философию или книгу с неожиданной идеей'],
+[1,'Вы решаете проблему.','Применяю решение, которое уже работало','Ищу нестандартный подход, даже рискованный'],
+[2,'Подчинённый подвёл вас из-за личных проблем.','Напомню, что результат важен, и обсудим, как исправить','Сначала узнаю, как он себя чувствует, а потом о работе'],
+[2,'Вы выбираете решение для команды.','То, что объективно эффективнее','То, что лучше воспримут люди'],
+[3,'Утро выходного дня.','У меня есть список дел, и я его выполняю','Смотрю по настроению, что захочется'],
+[3,'Дедлайн через неделю.','Закончу с запасом, чтобы не нервничать','Лучше работается под давлением срока']];
+/* Метод 2: шкалы согласия. [ось, полюс (0 или 1), утверждение] */
+var SC=[
+[0,0,'В большой компании я чувствую себя как рыба в воде'],[0,1,'Я предпочитаю общаться один на один или в небольшом кругу'],[0,0,'Я быстро завожу новые знакомства'],[0,1,'Мне нужно время наедине, чтобы восстановить силы'],
+[0,0,'Мне нужно обсудить мысли вслух, чтобы в них разобраться'],[0,1,'Я говорю, когда мысль уже оформилась'],[0,0,'Тихие выходные без встреч быстро становятся для меня скучными'],[0,1,'Шумные многолюдные места быстро утомляют меня'],
+[1,0,'Меня больше интересует то, что можно потрогать, проверить и применить'],[1,1,'Я часто ловлю себя на размышлениях «а что, если»'],[1,0,'Я замечаю детали, мимо которых другие проходят'],[1,1,'Меня притягивают абстрактные теории и метафоры'],
+[1,0,'Я предпочитаю делать так, как уже сработало'],[1,1,'Мне быстро становится скучно от рутины'],[1,0,'Я лучше учусь на практике, чем на теории'],[1,1,'Я предугадываю, к чему приведут события, раньше, чем это подтверждают факты'],
+[2,0,'В споре я опираюсь на факты, даже если это неприятно собеседнику'],[2,1,'Я легко замечаю настроение людей вокруг'],[2,0,'Мне важнее, чтобы решение было логичным, чем чтобы оно всем нравилось'],[2,1,'Прежде чем решить, я думаю, кого это заденет'],
+[2,0,'Я быстро замечаю нестыковки в чужих рассуждениях'],[2,1,'Мне трудно отказывать, когда человек расстроен'],[2,0,'Эмоции редко влияют на мои выводы'],[2,1,'Мне важно, чтобы окружающим было комфортно рядом со мной'],
+[3,0,'Я люблю, когда у меня есть чёткий план на неделю'],[3,1,'Я люблю оставлять место для спонтанности'],[3,0,'Я заканчиваю задачи заранее, а не в последний момент'],[3,1,'Я часто начинаю несколько дел одновременно'],
+[3,0,'Мне спокойнее, когда принято окончательное решение'],[3,1,'Мне трудно придерживаться жёсткого расписания'],[3,0,'Я люблю порядок в вещах и бумагах'],[3,1,'Я откладываю решение, пока не соберу больше информации']];
+var AGR=['Совсем не согласен','Скорее не согласен','Нейтрально','Скорее согласен','Полностью согласен'];
+var LAST={},lock=false;
+function addHome(o){var x=o.querySelector('.homeb');if(x)x.remove();o.insertAdjacentHTML('beforeend','<p class="homeb" style="margin:6px 0 0"><button class="btn ghost" id="homeb">На главную</button></p>');$('homeb').onclick=home}
+function home(){clr();mode='cog';hasCog=false;$('quiz').classList.add('hide');$('out').classList.add('hide');$('dock').classList.add('hide');$('intro').classList.remove('hide');window.scrollTo({top:0})}
+function openQuiz(dock){$('intro').classList.add('hide');$('out').classList.add('hide');$('quiz').classList.remove('hide');$('dock').classList.toggle('hide',!dock);$('tl').textContent=''}
+
+/* Метод 1 */
+function startType(){mode='force';lock=false;PO=sh(FC.map(function(x,i){return i}));PI=0;PA=[];openQuiz(false);forceShow()}
+function forceShow(){
+  var it=FC[PO[PI]],ps=Math.random()<.5?[1,0]:[0,1];cur={o:ps.map(function(p){return{p:p}})};sel=-1;lock=false;
+  $('cnt').textContent='Выбор · '+(PI+1)+' из '+FC.length;$('fill').style.width=Math.round(PI/FC.length*100)+'%';
+  $('card').innerHTML='<p class="kind">Тип личности · выбор А или Б</p><h2 class="q">'+it[1]+'</h2><p style="color:var(--mute);margin:-8px 0 18px">Выберите то, что про вас чаще. Идеального варианта нет.</p><div class="opts list" role="radiogroup" aria-label="Варианты">'+cur.o.map(function(o,n){return '<button class="opt" role="radio" aria-checked="false" data-n="'+n+'"><span class="k">'+(n?'Б':'А')+'</span><span class="c">'+it[2+o.p]+'</span></button>'}).join('')+'</div>';
+  $('card').querySelectorAll('.opt').forEach(function(b){b.onclick=function(){forcePick(+b.dataset.n)}});window.scrollTo({top:0})}
+function forcePick(n){
+  if(lock||!cur||!cur.o||!cur.o[n])return;lock=true;sel=n;
+  $('card').querySelectorAll('.opt').forEach(function(b,i){b.classList.toggle('sel',i===n);b.setAttribute('aria-checked',i===n)});
+  PA[PO[PI]]=cur.o[n].p;PI++;
+  timers.push(setTimeout(function(){if(PI>=FC.length)forceFinish();else forceShow()},240))}
+function forceFinish(){
+  mode='cog';var c=[0,0,0,0];FC.forEach(function(it,i){if(PA[i]===0)c[it[0]]++});
+  showType('force',c.map(function(x){return x/7*100}))}
+function forceSubmit(){}
+
+/* Метод 2 */
+function startScale(){mode='scale';PO=sh(SC.map(function(x,i){return i}));PI=0;PA=[];openQuiz(true);scaleShow()}
+function scaleShow(){
+  var it=SC[PO[PI]];cur={o:AGR.map(function(h){return{h:h}})};sel=-1;
+  $('cnt').textContent='Шкалы · '+(PI+1)+' из '+SC.length;$('fill').style.width=Math.round(PI/SC.length*100)+'%';
+  $('next').disabled=true;$('next').textContent=PI===SC.length-1?'Узнать тип':'Дальше';
+  $('card').innerHTML='<p class="kind">Тип личности · шкалы согласия</p><h2 class="q">'+it[2]+'</h2><p style="color:var(--mute);margin:-8px 0 18px">Насколько это про вас в обычной жизни?</p><div class="opts list" role="radiogroup" aria-label="Варианты ответа">'+AGR.map(function(h,n){return '<button class="opt" role="radio" aria-checked="false" data-n="'+n+'"><span class="k">'+(n+1)+'</span><span class="c">'+h+'</span></button>'}).join('')+'</div>';
+  $('card').querySelectorAll('.opt').forEach(function(b){b.onclick=function(){pickOpt(+b.dataset.n)}});window.scrollTo({top:0})}
+function scaleSubmit(){if(sel<0)return;PA[PO[PI]]=sel+1;PI++;if(PI>=SC.length)scaleFinish();else scaleShow()}
+function scaleFinish(){
+  mode='cog';$('dock').classList.add('hide');var s=[0,0,0,0];
+  SC.forEach(function(it,i){var v=PA[i]-3;s[it[0]]+=it[1]?-v:v});
+  showType('scale',s.map(function(x){return(x+16)/32*100}))}
+
+/* Результат обоих тестов */
+function showType(m,p){
+  $('quiz').classList.add('hide');$('dock').classList.add('hide');hasCog=false;
+  var code='',alt='',ax='';
+  TAX.forEach(function(a,i){var q=Math.round(p[i]),pl=q>=50?0:1,d=Math.abs(q-50),lv=d<10?'почти поровну':d<25?'умеренное предпочтение':'яркое предпочтение';code+=a[pl];alt+=d<10?a[1-pl]:a[pl];
+    ax+='<div class="br"><span>'+a[2]+' · '+a[3]+'</span><em>'+a[0]+' '+q+'% · '+a[1]+' '+(100-q)+'%</em><div><i data-w="'+q+'"></i></div><p style="grid-column:1/-1;margin:0;font-size:14px;color:var(--mute)">'+a[pl]+': '+lv+'</p></div>'});
+  LAST[m]=code;var other=m==='force'?'scale':'force',tp=TP[code],names={force:'выбора А или Б',scale:'шкал согласия'};
+  var cross;
+  if(LAST[other]){var k=0;for(var j=0;j<4;j++)if(LAST[other][j]===code[j])k++;
+    cross='<h3>Сверка двух методов</h3><p style="margin:6px 0 0;color:var(--mute)">Другой метод дал '+LAST[other]+': совпало '+k+' из 4 букв. '+(k===4?'Результат устойчив.':'Буквы, которые разошлись, показывают оси со слабым предпочтением: вы сочетаете оба полюса.')+'</p>'}
+  else cross='<h3>Проверьте вторым методом</h3><p style="margin:6px 0 14px;color:var(--mute)">Тип зависит от формата вопросов. Если второй тест даст те же буквы, результату можно доверять больше.</p><button class="btn" id="cross">'+(m==='force'?'Пройти тест на шкалах':'Пройти тест «А или Б»')+'</button>';
+  var o=$('out');
+  o.innerHTML='<p class="kind">Ваш тип · по результатам '+names[m]+'</p><div class="big" style="font-size:clamp(64px,22vw,120px);letter-spacing:.04em">'+code+'</div><h2>'+TN[code]+'</h2><p class="sub">'+tp[0]+(alt!==code?' Часть осей пограничная, поэтому ваш тип может оказаться и '+alt+' ('+TN[alt]+').':'')+'</p>'
+  +'<div class="bars"><h3>Ваши оси</h3><p class="note" style="text-align:left;margin:0">Полоса показывает долю первого полюса. Чем ближе к середине, тем слабее предпочтение.</p>'+ax+'</div>'
+  +'<div class="bars"><h3>Сильные стороны</h3><p style="margin:6px 0 16px;color:var(--mute)">'+tp[1]+'.</p><h3>Зона роста</h3><p style="margin:6px 0 0;color:var(--mute)">'+tp[2]+'.</p></div>'
+  +'<div class="bars" style="text-align:center">'+cross+'</div>'
+  +'<button class="btn" id="again">Пройти заново</button>'
+  +'<p class="note">Буквы показывают предпочтения, а не способности и не «судьбу». Оси частично совпадают с чертами Big Five (E—I с экстраверсией, S—N с воображением, T—F с доброжелательностью, J—P с добросовестностью; McCrae &amp; Costa, 1989), а деление на 16 типов упрощает реальность. Тест использует собственные утверждения и не является официальным MBTI.</p>';
+  o.classList.remove('hide');window.scrollTo({top:0});
+  $('again').onclick=m==='force'?startType:startScale;
+  var cb=$('cross');if(cb)cb.onclick=m==='force'?startScale:startType;
+  addHome(o);
+  requestAnimationFrame(function(){requestAnimationFrame(function(){o.querySelectorAll('.br i').forEach(function(b){b.style.width=b.dataset.w+'%'})})})}
+
+/* ---------- Результат ---------- */
+function erf(x){var s=x<0?-1:1;x=Math.abs(x);var t=1/(1+.3275911*x);return s*(1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))}
+function pct(v){return Math.max(1,Math.min(99,Math.round(50*(1+erf((v-100)/15/Math.SQRT2)))))}
+function lab(v){return v<85?'Ниже среднего':v<116?'Средний уровень':v<130?'Выше среднего':'Высокий уровень'}
+function dl(p){return p<16?'Ниже среднего':p<85?'Средний уровень':p<98?'Выше среднего':'Высокий уровень'}
+function finish(){
+  clr();$('quiz').classList.add('hide');$('dock').classList.add('hide');
+  var e=est(LLg),iq=Math.max(55,Math.min(145,Math.round(100+15*e.t))),ci=Math.round(1.645*15*e.se);
+  var W=600,H=180;
+  function X(v){return(v-55)/90*W}function Y(v){var z=(v-100)/15;return H-Math.exp(-z*z/2)*(H-30)}
+  var d='M'+X(55)+','+H;for(var v=55;v<=145;v++)d+=' L'+X(v)+','+Y(v);d+=' L'+X(145)+','+H+' Z';
+  var lo=Math.max(55,iq-ci),hi=Math.min(145,iq+ci);
+  var bars=DOMS.map(function(k){var a=hist.filter(function(h){return h.d===k&&h.valid});if(a.length<1)return'';
+    var q=est(LLd[k]),p=pct(100+15*q.t),ok=a.filter(function(h){return h.ok}).length;
+    return '<div class="br"><span>'+DN[k]+'</span><em>'+dl(p)+' · '+ok+'/'+a.length+'</em><div><i data-w="'+p+'"></i></div></div>'}).join('');
+  var skipped=hist.filter(function(h){return!h.valid}).length,right=hist.filter(function(h){return h.ok}).length;
+  var o=$('out');
+  o.innerHTML='<p class="kind">Ваш результат</p><div class="big" id="num">100</div><h2>'+lab(iq)+'</h2>'
+  +'<p class="sub">С вероятностью 90% ваш балл лежит между '+lo+' и '+hi+'. Если шкала заданий верна, это выше, чем у примерно '+pct(iq)+'% людей.</p>'
+  +'<svg class="curve" viewBox="-10 -24 '+(W+20)+' '+(H+48)+'" role="img" aria-label="Кривая распределения IQ, результат '+iq+'"><defs><linearGradient id="gr" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--acc)" stop-opacity=".28"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></linearGradient><clipPath id="cb"><rect x="'+X(lo)+'" y="-24" width="'+(X(hi)-X(lo))+'" height="'+(H+48)+'"/></clipPath></defs>'
+  +'<path d="'+d+'" fill="url(#gr)" stroke="var(--acc)" stroke-width="2.5"/><path d="'+d+'" fill="var(--acc)" fill-opacity=".35" clip-path="url(#cb)"/>'
+  +[70,85,100,115,130].map(function(v){return '<text x="'+X(v)+'" y="'+(H+20)+'" text-anchor="middle">'+v+'</text>'}).join('')
+  +'<g id="mk" style="transform:translateX('+X(100)+'px);transition:transform 1.3s cubic-bezier(.2,.8,.2,1)"><line x1="0" x2="0" y1="'+(Y(iq)-8)+'" y2="'+H+'" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 4"/><circle cx="0" cy="'+Y(iq)+'" r="8" fill="var(--acc)" stroke="var(--card)" stroke-width="3"/></g></svg>'
+  +'<div class="bars"><h3>Профиль по областям</h3><p class="note" style="text-align:left;margin:0">В каждой области всего 2–4 задания, поэтому профиль очень приблизительный.</p>'+bars+'</div>'
+  +'<div id="cta2" class="bars" style="text-align:center"><h3>Добавьте портрет личности</h3><p class="note" style="margin:0 0 14px">Опросник Big Five (IPIP-50): 50 утверждений, около 7 минут.</p><button class="btn" id="gopers">Пройти опрос личности</button></div>'
+  +'<button class="btn" id="again">Пройти заново</button>'
+  +'<p class="note">Вопросов: '+hist.length+', верных: '+right+(skipped?', не учтено слишком быстрых ответов: '+skipped:'')+'. Тест не различает результаты вне диапазона 55–145. Уровень 100 и сложность заданий назначены экспертно, нормирования на выборке не было, поэтому проценты «выше, чем у…» условны, а ошибка около ±10 баллов. Для надёжной оценки нужен психолог и стандартизованный тест.</p>';
+  hasCog=true;o.classList.remove('hide');window.scrollTo({top:0});$('again').onclick=start;$('gopers').onclick=startPers;addHome(o);
+  var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  requestAnimationFrame(function(){requestAnimationFrame(function(){$('mk').style.transform='translateX('+X(iq)+'px)';o.querySelectorAll('.br i').forEach(function(b){b.style.width=b.dataset.w+'%'})})});
+  var s=performance.now();(function tick(t){var p=rm?1:Math.min(1,(t-s)/1300),k=1-Math.pow(1-p,3);var nm=$('num');if(!nm)return;nm.textContent=Math.round(100+(iq-100)*k);if(p<1)requestAnimationFrame(tick)})(s);
+  if(XQ.length){XC=true;startX(XQ.shift())}
+}
+/* ---------- Дополнительные тесты: креативность, EQ, стойкость ---------- */
+var XQ=[],XC=false;
+var XN={op:'Открытость новому',fl:'Гибкость мышления',ri:'Смелость идей',pe:'Упорство',rat:'Ассоциативное мышление',flu:'Беглость идей',ela:'Детальность идей',re:'Распознавание эмоций',un:'Понимание эмоций',ms:'Управление собой',mo:'Поддержка других',rs:'Стрессоустойчивость',sc:'Самоконтроль'};
+function L(s,r,t){return['l',s,r,t]}
+function RT(w,a,b,c,d){return['m','rat',w,[[a,1],[b,0],[c,0],[d,0]]]}
+function E3(s,t,a,b,c,d){return['m',s,t,[[a,2],[b,1],[c,0],[d,0]]]}
+var XT={
+cr:{k:'Креативность',s:['flu','ela','rat','op','fl','ri','pe'],note:'Проценты показывают, насколько вы близки к максимуму по каждой шкале, а не место среди других людей. Беглость и детальность зависят от того, сколько идей вы успели записать за минуту. Это ориентир для интереса, а не психологическая диагностика.',it:[
+['a','aut','Придумайте как можно больше необычных способов использовать обычный кирпич'],
+RT('скрипичный, гаечный, родниковый','ключ','замок','струна','вода'),RT('компьютерная, летучая, серая','мышь','кошка','сеть','птица'),RT('зелёный, репчатый, охотничий','лук','чеснок','нож','перец'),RT('иностранный, пламени, колокола','язык','звук','огонь','звон'),RT('песчаная, девичья, острая','коса','лента','песок','лопата'),RT('дверная, шариковая, чашки','ручка','дверь','кружка','перо'),
+L('op',0,'Меня привлекают необычные идеи, даже если они кажутся странными'),L('op',0,'Я люблю занятия, где нужно воображение'),L('fl',0,'Я легко смотрю на одну проблему с разных сторон'),L('fl',1,'Найдя решение, я редко ищу другие'),L('ri',0,'Я готов предложить идею, даже если её могут высмеять'),L('ri',1,'Я предпочитаю проверенные способы экспериментам'),L('pe',0,'Я довожу творческие замыслы до конца'),L('pe',1,'Если идея не получилась сразу, я быстро теряю интерес')]},
+ei:{k:'Эмоциональный интеллект',s:['re','un','ms','mo'],note:'Баллы начисляются за ответы, которые психологи считают наиболее зрелыми: полный балл за лучший вариант, половина за частично верный. Проценты показывают долю максимума, а не норму по населению. Это учебный ориентир, а не диагностика.',it:[
+E3('re','Коллега говорит «всё нормально», но избегает взгляда, говорит тихо и быстро уходит. Что вероятнее всего?','Ему неприятно или обидно, но обсуждать он не хочет','Он злится именно на вас','Ему всё равно','Он очень доволен'),
+E3('re','Друг рассказывает о повышении. Голос ровный, улыбка быстро гаснет. Что за этим?','Радость вперемешку с тревогой','Скука','Чистая радость','Злость на вас'),
+E3('re','Человек резко повышает голос, сжимает кулаки, но на глазах слёзы. Что за этим?','Бессилие и обида, выраженные через злость','Только злость','Радость','Он просто притворяется'),
+E3('un','Тревога долго не находит выхода. К чему она чаще всего приводит?','К усталости и раздражительности','К любопытству','К эйфории','К полному спокойствию'),
+E3('un','Что чаще всего лежит в основе ревности?','Страх потерять близкие отношения и неуверенность','Желание контролировать другого','Желание причинить боль','Равнодушие'),
+E3('un','Чем стыд отличается от вины?','Вина про поступок («я сделал плохо»), стыд про себя («я плохой»)','Стыд возникает только при свидетелях','Вина всегда сильнее','Это одно и то же'),
+E3('ms','Перед важным выступлением сильная тревога. Что поможет лучше всего?','Признать тревогу, замедлить дыхание, повторить начало речи','Отвлечься телефоном до начала','Убедить себя, что вы совсем не волнуетесь','Отказаться от выступления'),
+E3('ms','Резкий комментарий в чате сильно задел. Хочется ответить сразу. Что разумно?','Сделать паузу и ответить позже спокойно','Написать резкий ответ, но не отправлять','Ответить так же резко','Молча затаить обиду'),
+E3('ms','После неудачи вы думаете «я ни на что не гожусь». Что полезнее всего?','Разобрать факты: что именно не вышло и что можно изменить','Сразу выбросить из головы','Согласиться, что это правда','Обвинить других'),
+E3('mo','Подруга плачет после ссоры с родителями. Что поддержит лучше всего?','Выслушать и назвать её чувство: «звучит очень обидно»','Сразу дать советы, как поступить','Сменить тему','Сказать, что это мелочи'),
+E3('mo','Сотрудник вспылил на совещании, все смотрят на него. Как поступить ведущему?','Спокойно признать эмоцию, предложить перерыв и поговорить наедине','Сделать вид, что ничего не было','Публично сделать замечание','Закончить встречу с упрёками'),
+E3('mo','Близкий делится радостной новостью, а у вас тяжёлый день. Что лучше?','Искренне порадоваться, о своём дне рассказать позже','Изобразить радость, но держаться холодно','Рассказать о своём дне','Перебить советом')]},
+rs:{k:'Стойкость и самоконтроль',s:['rs','sc'],note:'Проценты показывают долю максимума по шкале. Это краткие самоописания, они зависят от настроения и самооценки. Если стресс или потеря контроля сильно мешают жить, поговорите со специалистом.',it:[
+L('rs',0,'Я быстро прихожу в себя после трудных событий'),L('rs',1,'Мне тяжело справляться со стрессовыми ситуациями'),L('rs',0,'Мне не нужно много времени, чтобы оправиться от стресса'),L('rs',1,'Мне трудно вернуться в норму, когда случается плохое'),L('rs',0,'Обычно я переживаю трудные времена без больших проблем'),L('rs',1,'Мне нужно много времени, чтобы оправиться от неудач'),
+L('sc',0,'Я хорошо сопротивляюсь соблазнам'),L('sc',1,'Мне трудно отказаться от приятного, даже если оно вредно'),L('sc',0,'Я работаю над задачей, пока не закончу, даже если скучно'),L('sc',1,'Я часто делаю что-то, не подумав'),L('sc',1,'Иногда я не могу остановиться, хотя знаю, что это плохо'),L('sc',0,'Я могу отложить удовольствие ради долгой цели')]}};
+var XK,XO,XI,XF,tmr;XQ=XQ||[];
+function startX(k){clr();mode='x';XK=XT[k];XO=XK.it;XI=0;XF={};tmr=null;openQuiz(true);xShow()}
+function xShow(){
+  var it=XO[XI],n=XO.length,hd='<p class="kind">'+XK.k+'</p>',sb='color:var(--mute);margin:-8px 0 18px';clr();tmr=null;sel=-1;
+  $('cnt').textContent=XK.k+' · '+(XI+1)+' из '+n;$('fill').style.width=Math.round(XI/n*100)+'%';
+  $('next').textContent=XI===n-1?'Показать результат':'Дальше';window.scrollTo({top:0});
+  if(it[0]==='a'){cur={o:[]};$('next').disabled=false;
+    $('card').innerHTML=hd+'<h2 class="q">'+it[2]+'</h2><p style="'+sb+'">Каждая идея с новой строки. Минута пойдёт, когда вы начнёте писать. <b id="tm"></b></p><textarea id="ta" aria-label="Ваши идеи" style="width:100%;min-height:170px;padding:14px;border:2px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);font:17px/1.4 inherit;font-family:inherit;resize:vertical"></textarea>';
+    $('ta').oninput=function(){if(tmr)return;var s=60,t=$('tm');t.textContent=s+' с';tmr=setInterval(function(){s--;t.textContent=s>0?s+' с':'время вышло';if(s<=0){clearInterval(tmr);$('ta').disabled=true}},1000);timers.push(tmr)};return}
+  var o=it[0]==='l'?['Совсем не про меня','Скорее не про меня','Что-то среднее','Скорее про меня','Точно про меня'].map(function(h,i){return[h,i]}):sh(it[3]);
+  cur={o:o};$('next').disabled=true;
+  $('card').innerHTML=hd+'<h2 class="q">'+it[2]+'</h2><p style="'+sb+'">'+(it[1]==='rat'?'Найдите одно слово, которое подходит ко всем трём':it[0]==='l'?'Насколько это про вас в целом?':'Выберите лучший вариант')+'</p><div class="opts list" role="radiogroup">'+o.map(function(h,n){return '<button class="opt" role="radio" aria-checked="false" data-n="'+n+'"><span class="k">'+(n+1)+'</span><span class="c">'+h[0]+'</span></button>'}).join('')+'</div>';
+  $('card').querySelectorAll('.opt').forEach(function(b){b.onclick=function(){pickOpt(+b.dataset.n)}})}
+function xAdd(k,v){(XF[k]=XF[k]||[]).push(v)}
+function xSubmit(){
+  var it=XO[XI];
+  if(it[0]==='a'){clearInterval(tmr);var v=$('ta').value.split(/[\n;]+/).map(function(z){return z.trim().toLowerCase()}).filter(Boolean),u=v.filter(function(z,i){return v.indexOf(z)===i});
+    xAdd('flu',Math.min(1,u.length/10));xAdd('ela',u.length?u.filter(function(z){return z.split(/\s+/).length>=3}).length/u.length:0)}
+  else{if(sel<0)return;var c=cur.o[sel][1];
+    xAdd(it[1],it[0]==='l'?(it[2]?4-c:c)/4:c/Math.max.apply(0,it[3].map(function(z){return z[1]})))}
+  XI++;if(XI>=XO.length)xFinish();else xShow()}
+function xFinish(){
+  clr();$('quiz').classList.add('hide');$('dock').classList.add('hide');mode='cog';hasCog=false;
+  var pc=XK.s.map(function(k){return Math.round(XF[k].reduce(function(a,b){return a+b},0)/XF[k].length*100)}),tot=Math.round(pc.reduce(function(a,b){return a+b},0)/pc.length),
+  lv=function(p){return p<40?'невысокий':p<70?'средний':'высокий'},o=$('out'),h='<div class="bars"><h3>По шкалам</h3>';
+  XK.s.forEach(function(k,i){h+='<div class="br"><span>'+XN[k]+'</span><em>'+pc[i]+'% · '+lv(pc[i])+'</em><div><i data-w="'+pc[i]+'"></i></div></div>'});
+  if(XC){hasCog=true;$('again').insertAdjacentHTML('beforebegin',h.replace('По шкалам',XK.k+' · '+tot+'% · '+lv(tot))+'<p class="note" style="text-align:left;margin:0">'+XK.note+'</p></div>');
+    if(XQ.length){startX(XQ.shift());return}
+    XC=false;o.classList.remove('hide');window.scrollTo({top:0});
+    requestAnimationFrame(function(){requestAnimationFrame(function(){o.querySelectorAll('.br i').forEach(function(b){b.style.width=b.dataset.w+'%'})})});return}
+  o.innerHTML='<p class="kind">Ваш результат</p><h2 style="margin:6px 0 0">'+XK.k+'</h2><div class="big" style="font-size:clamp(80px,26vw,150px)">'+tot+'%</div><p class="sub">Общий уровень: '+lv(tot)+'</p>'+h+'</div><button class="btn" id="xag">Пройти ещё раз</button><p class="note">'+XK.note+'</p>';
+  var key=Object.keys(XT).filter(function(k){return XT[k]===XK})[0];$('xag').onclick=function(){startX(key)};
+  o.classList.remove('hide');window.scrollTo({top:0});addHome(o);
+  requestAnimationFrame(function(){requestAnimationFrame(function(){o.querySelectorAll('.br i').forEach(function(b){b.style.width=b.dataset.w+'%'})})})}
+document.querySelectorAll('[data-x]').forEach(function(b){b.onclick=function(){startX(b.dataset.x)}});
+
+})();
+</script>
+</body>
+</html>
